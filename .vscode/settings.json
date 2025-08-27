@@ -1,0 +1,9 @@
+{
+    "mcp.servers": {
+        "azpsmcp": {
+            "command": "dotnet",
+            "args": ["run", "--project", "${workspaceFolder}/McpServer.csproj"],
+            "disabled": false
+        }
+    }
+}
