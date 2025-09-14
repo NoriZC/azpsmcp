@@ -71,6 +71,33 @@ This server currently includes a simple echo tool that returns the input message
   - **Smart detection**: Recognizes Azure PowerShell commands by common prefixes (Get-Az*, New-Az*, etc.)
   - **Efficient installation**: Only installs the minimum required module (e.g., Az.Compute for VM commands)
 
+- **Migrate Az**: 
+  - Keep the latest migration guides in repo as metadata. Locally available.
+  - Prepare a major-version-mapping between <module-version>:<az-version>.
+  - Find all AzPS cmdlets from script, categorize into Modules according to module-prefix-mapping.json. List detected modules to user.
+  - For each module, list <module-version>:<az-version> mappings when BC happened in such module. [Elicitation] Let users choose <from-version> and <to-version>. e.g. 9-11 10/11 
+  - Separately migrate each cmdlet:
+    - [SamplingRequest] on cmdlet level
+    - Context Trim ( Get related content from migration guide)
+    - Request: 
+      1. <Cmdlet> appearance lines in script
+      2. Related Context Trimed from all migration guides about <Cmdlet>
+    - Response:
+      1. Migrated Request1 
+    - Append to <Record> {Request1:Response1, Request2:Response2, ...}
+  - User review <Record>
+  - Send <Record> as response, ask LLM to migrate according to <Record>
+
+    {
+      module:
+      {
+         cmds:[cmd1,cmd2...], 
+         from_version:x, 
+         to_version:y
+      }
+    }
+   
+
 ## Development
 
 To add new tools, create static methods decorated with the `[McpServerTool]` attribute in classes marked with `[McpServerToolType]`.
